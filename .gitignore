@@ -1,0 +1,30 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Variáveis de ambiente locais (mantenha .env.example versionado)
+.env
+.env.local
+.env.production
+backend/.env
+frontend/.env
+
+# Banco SQLite local
+*.db
+*.db-journal
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# Logs e sistema operacional
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

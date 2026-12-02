@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  defaultCity  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  events       Event[]
+}
+
+model Event {
+  id             String   @id @default(uuid())
+  title          String
+  description    String?
+  category       String   @default("WORK")
+  priority       String   @default("MEDIUM")
+  status         String   @default("PENDING")
+  eventDate      DateTime
+  endTime        String?
+  isOutdoor      Boolean  @default(false)
+
+  // Endereço (preenchido via ViaCEP ou manual)
+  cep            String?
+  street         String?
+  number         String?
+  complement     String?
+  neighborhood   String?
+  city           String?
+  state          String?
+  latitude       Float?
+  longitude      Float?
+
+  // Previsão climática (obtida via Open-Meteo API)
+  weatherSummary String?
+  weatherCode    Int?
+  tempMax        Float?
+  tempMin        Float?
+  rainProb       Int?
+
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId, eventDate])
+  @@index([userId, status])
+}
