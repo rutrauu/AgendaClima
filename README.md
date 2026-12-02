@@ -195,5 +195,5 @@ O projeto já está preparado para hospedagem 100% gratuita utilizando **Neon / 
 
 ## 👥 8. Integrantes
 
-- **Integrante 1:Artur Raguse
-- **Integrante 2:Nathan Castiglio
+- Integrante 1:Artur Raguse
+- Integrante 2:Nathan Castiglio
